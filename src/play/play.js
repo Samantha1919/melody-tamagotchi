@@ -5,14 +5,19 @@ let rightPressed = false;
 let leftPressed = false;
 let playerX = canvas.width / 2;
 const playerSize = 50;
-const squares = [];
+const squares = []; // bows
 let score = 0;
 let gameOver = false; // devient true quand on perd, pour stopper la boucle de jeu
+let nextLevel = false;
 const playerImage = new Image();
 playerImage.src = "../assets/normal.svg";
-
 const bowImage = new Image();
 bowImage.src = "../assets/bow-pink.svg";
+
+const levels = {
+  1: { text: "level one", speed: 2, scoreToWin: 20 },
+  2: { text: "level two", speed: 3, scoreToWin: 40 },
+};
 
 document.addEventListener("keydown", keyDownHandler, false);
 document.addEventListener("keyup", keyUpHandler, false);
@@ -33,8 +38,8 @@ function keyUpHandler(e) {
   }
 }
 
-for (let i = 0; i < 4; i++) {
-  // pr en avoir seulement 4 max qui tombent en mm temps
+for (let i = 0; i < 3; i++) {
+  // pr en avoir seulement 3 max qui tombent en mm temps
   squares.push({
     x: Math.random() * (canvas.width - playerSize), // pr pas que ca sorte du canvas
     y: Math.random() * -canvas.height,
@@ -56,7 +61,7 @@ function drawsquares() {
   squares.forEach((square) => {
     context.drawImage(bowImage, square.x, square.y, square.size, square.size); // drawImage ca cree une image de forme carrée vu quon a mis square fin dune taille precise
 
-    square.y += 2; // vitesse
+    square.y += 2; // vitesse si tu augmentes ca va plus vite
     if (square.y > canvas.height) {
       square.y = 0 - square.size;
       square.x = Math.random() * (canvas.width - playerSize);
@@ -69,7 +74,7 @@ function drawsquares() {
     ) {
       gameOver = true; // on arrete le jeu AVANT l'alerte, pour pas qu'une 2e collision declenche une 2e alerte
       alert("Game Over! Your score: " + score);
-      // On demande au processus main (index.js) de recharger la fenetre via IPC
+      // On demande au processus main (index.js) de recharger la fenetre via IPC (processus de rendu)
       window.electronAPI.reloadWindow();
     }
   });
