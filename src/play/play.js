@@ -112,3 +112,4 @@ function drawScore() {
 setInterval(() => {
   score++;
 }, 1000);
+
