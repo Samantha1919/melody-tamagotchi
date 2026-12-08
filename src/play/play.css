@@ -4,4 +4,17 @@ canvas {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  background-color: pink;
+  border: 2px solid black;
+}
+
+body{
+  /* background-image: url(../assets/play.gif);
+  background-repeat: no-repeat, repeat;
+   background-size: cover; */
+   background-color: rgb(153, 224, 255);
+}
+
+.arrow{
+  height: 30px;
 }
