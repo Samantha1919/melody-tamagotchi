@@ -7,10 +7,29 @@ body {
 button {
   border: none;
   background-color: pink;
+  padding: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  height: 30px;
+  width: 90px;
+  text-align: center;
+  line-height: 1.2;
+  color: #ffffff;
+  background: radial-gradient(circle at 50% 30%, #f9a8d4 0%, #ec4899 70%, #be185d 100%);
+  border: 0;
+  box-shadow: 0 6px 0 0 #9d174d, inset 0 -3px 0 0 rgba(157, 23, 77, .34999999999999997779553950749686919152736663818359375), inset 0 2px 0 0 rgba(255, 255, 255, .450000000000000011102230246251565404236316680908203125);
+  cursor: pointer;
 }
 
 .percentDiv {
   text-align: right;
-  margin: 0;
-  padding: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.tamagotchi {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: -15px;
 }

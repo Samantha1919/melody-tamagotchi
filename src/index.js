@@ -26,7 +26,7 @@ const createWindow = () => {
   mainWindow.loadFile(path.join(__dirname, 'index.html'));
 
   // ouvre linspecteur
- //mainWindow.webContents.openDevTools();
+ mainWindow.webContents.openDevTools();
 };
 
 // La page (renderer) demande un reload via IPC -> le main recharge la fenêtre.
